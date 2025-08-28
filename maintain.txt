@@ -1,0 +1,48 @@
+fortuneList->next
+
+fortuneList->next
+    ->next->next->len + 74
+138
+
+
+i=97-->hit
+fortuneList->next  ->next
+75
+mute(1)
+
+i=99-->hit
+fortuneList->next  ->next->next
+mute(0)
+
+i=101-->hit
+fortuneList->next  ->next->next->next
+76
+mute(1)
+
+i=103-->hit
+fortuneList->next  ->next->next->next->next
+mute(0)
+
+
+fortuneList->next  ->next->next->next->next  
+        ->next->next->next->next->len *3
+147
+
+fortuneList->next  ->next->next->next->next  ->next->next->next
+    ->next->data [7]
+104 
+
+
+138 75 76 147 104
+
+
+phase_seven_num()=12
+
+print fns[t1[t2[t3[i]]]](i)
+
+i= 6,10
+
+5 1 7 
+4 5 8(not sure) 
+2 9 9 
+1(not sure) 9 5
