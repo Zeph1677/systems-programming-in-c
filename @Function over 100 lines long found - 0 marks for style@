@@ -1,0 +1,3 @@
+/tmp/createzip2ZansY/workingcopy/uqfaceclient.c:202:13: note: 110 lines including whitespace and comments (threshold 50)
+/tmp/createzip2ZansY/workingcopy/uqfacedetect.c:353:12: note: 118 lines including whitespace and comments (threshold 50)
+/tmp/createzip2ZansY/workingcopy/uqfacedetect.c:516:14: note: 183 lines including whitespace and comments (threshold 50)

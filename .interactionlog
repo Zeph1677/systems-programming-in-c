@@ -1,0 +1,209 @@
+Checking out a4 for s4910970
+* Dumped revision 1.
+* Dumped revision 2.
+* Dumped revision 3.
+* Dumped revision 4.
+* Dumped revision 5.
+* Dumped revision 6.
+* Dumped revision 7.
+* Dumped revision 8.
+* Dumped revision 9.
+* Dumped revision 10.
+* Dumped revision 11.
+* Dumped revision 12.
+* Dumped revision 13.
+* Dumped revision 14.
+* Dumped revision 15.
+* Dumped revision 16.
+* Dumped revision 17.
+* Dumped revision 18.
+* Dumped revision 19.
+* Dumped revision 20.
+* Dumped revision 21.
+* Dumped revision 22.
+* Dumped revision 23.
+* Dumped revision 24.
+* Dumped revision 25.
+* Dumped revision 26.
+* Dumped revision 27.
+* Dumped revision 28.
+* Dumped revision 29.
+* Dumped revision 30.
+* Dumped revision 31.
+* Dumped revision 32.
+* Dumped revision 33.
+* Dumped revision 34.
+* Dumped revision 35.
+* Dumped revision 36.
+* Dumped revision 37.
+* Dumped revision 38.
+* Dumped revision 39.
+* Dumped revision 40.
+* Dumped revision 41.
+* Dumped revision 42.
+* Dumped revision 43.
+* Dumped revision 44.
+* Dumped revision 45.
+* Dumped revision 46.
+* Dumped revision 47.
+* Dumped revision 48.
+* Dumped revision 49.
+* Dumped revision 50.
+* Dumped revision 51.
+* Dumped revision 52.
+* Dumped revision 53.
+* Dumped revision 54.
+* Dumped revision 55.
+* Dumped revision 56.
+* Dumped revision 57.
+* Dumped revision 58.
+* Dumped revision 59.
+* Dumped revision 60.
+* Dumped revision 61.
+* Dumped revision 62.
+* Dumped revision 63.
+* Dumped revision 64.
+* Dumped revision 65.
+* Dumped revision 66.
+* Dumped revision 67.
+* Dumped revision 68.
+* Dumped revision 69.
+* Dumped revision 70.
+* Dumped revision 71.
+* Dumped revision 72.
+* Dumped revision 73.
+* Dumped revision 74.
+* Dumped revision 75.
+* Dumped revision 76.
+* Dumped revision 77.
+* Dumped revision 78.
+* Dumped revision 79.
+* Dumped revision 80.
+* Dumped revision 81.
+* Dumped revision 82.
+* Dumped revision 83.
+* Dumped revision 84.
+* Dumped revision 85.
+* Dumped revision 86.
+* Dumped revision 87.
+* Dumped revision 88.
+* Dumped revision 89.
+* Dumped revision 90.
+* Dumped revision 91.
+* Dumped revision 92.
+* Dumped revision 93.
+* Dumped revision 94.
+* Dumped revision 95.
+* Dumped revision 96.
+* Dumped revision 97.
+* Dumped revision 98.
+* Dumped revision 99.
+* Dumped revision 100.
+* Dumped revision 101.
+* Dumped revision 102.
+* Dumped revision 103.
+* Dumped revision 104.
+* Dumped revision 105.
+* Dumped revision 106.
+* Dumped revision 107.
+* Dumped revision 108.
+* Dumped revision 109.
+* Dumped revision 110.
+* Dumped revision 111.
+* Dumped revision 112.
+* Dumped revision 113.
+* Dumped revision 114.
+* Dumped revision 115.
+* Dumped revision 116.
+* Dumped revision 117.
+* Dumped revision 118.
+* Dumped revision 119.
+* Dumped revision 120.
+* Dumped revision 121.
+* Dumped revision 122.
+* Dumped revision 123.
+* Dumped revision 124.
+* Dumped revision 125.
+* Dumped revision 126.
+* Dumped revision 127.
+* Dumped revision 128.
+* Dumped revision 129.
+* Dumped revision 130.
+* Dumped revision 131.
+* Dumped revision 132.
+* Dumped revision 133.
+* Dumped revision 134.
+* Dumped revision 135.
+* Dumped revision 136.
+* Dumped revision 137.
+* Dumped revision 138.
+* Dumped revision 139.
+* Dumped revision 140.
+* Dumped revision 141.
+* Dumped revision 142.
+* Dumped revision 143.
+* Dumped revision 144.
+* Dumped revision 145.
+* Dumped revision 146.
+* Dumped revision 147.
+* Dumped revision 148.
+* Dumped revision 149.
+* Dumped revision 150.
+* Dumped revision 151.
+* Dumped revision 152.
+* Dumped revision 153.
+* Dumped revision 154.
+A    workingcopy/Makefile
+A    workingcopy/protocol.c
+A    workingcopy/protocol.h
+A    workingcopy/toolHistory.txt
+A    workingcopy/uqfaceclient.c
+A    workingcopy/uqfacedetect.c
+Checked out revision 154.
+Getting Subversion logs
+Creating manifest
+Calculating checksum
+Checking that code will build - running make
+gcc -Wall -Wextra -pedantic -std=gnu99 -c uqfaceclient.c -o uqfaceclient.o
+gcc -Wall -Wextra -pedantic -std=gnu99 -c protocol.c -o protocol.o
+gcc -Wall -Wextra -pedantic -std=gnu99 uqfaceclient.o protocol.o -o uqfaceclient
+gcc -Wall -Wextra -pedantic -std=gnu99 -c uqfacedetect.c -o uqfacedetect.o
+gcc -Wall -Wextra -pedantic -std=gnu99 uqfacedetect.o protocol.o -o uqfacedetect -L/usr/lib64 -lopencv_core -lopencv_imgcodecs -lopencv_objdetect -lopencv_imgproc -lpthread
+uqfacedetect : FOUND
+uqfaceclient : FOUND
+
+You have listed the following references in your code:
+-------------------------------------------------------------
+protocol.c:242:// REF: writeat.c
+uqfaceclient.c:142:// REF: udp-receiver.c
+uqfacedetect.c:23:// REF: example.2
+uqfacedetect.c:247:// REF:chatGPT help me recode in this part
+uqfacedetect.c:299:    // REF: chatGPT help me to resolve this part
+uqfacedetect.c:352:// REF: chatGPT help me recode this place
+uqfacedetect.c:515:// REF: server-multiprocess.c
+uqfacedetect.c:639:        // REF: chatGPT help me recode this part to fix error
+uqfacedetect.c:703:// REF: server-multiprocess.c
+uqfacedetect.c:713:    // REF: chatGPT provide me idea to recode this part
+uqfacedetect.c:719:            // REF: man pthread_sigmark
+-------------------------------------------------------------
+You have listed references as above and included a
+toolHistory.txt file.Have you included all necessary references and
+followed the referencing requirements outlined
+in the assignment specification, the style guide
+and the AI tool documentation guide? (YES/NO)
+yes
+Saving zip file
+  adding: @Function over 100 lines long found - 0 marks for style@ (deflated 62%)
+  adding: Makefile (deflated 58%)
+  adding: protocol.c (deflated 78%)
+  adding: protocol.h (deflated 59%)
+  adding: subversion_log.txt (deflated 88%)
+  adding: toolHistory.txt (deflated 67%)
+  adding: uqfaceclient.c (deflated 78%)
+  adding: uqfacedetect.c (deflated 78%)
+  adding: .course (stored 0%)
+  adding: .manifest (deflated 24%)
+  adding: .checksum (stored 0%)
+  adding: .username (stored 0%)
+  adding: .revision (stored 0%)
+Adding .interactionlog file to zip file
