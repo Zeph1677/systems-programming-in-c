@@ -1,0 +1,1721 @@
+The University of Queensland
+School of Electrical Engineering and Computer Science
+CSSE2310 – Semester 1, 2025
+Assignment 1 (Version 1.0)
+Marks: 75
+Weighting: 15%
+Due: 3:00pm Friday 28 March, 2025
+This specification was created for the use of Zephyr JIANG (s4910970) only.
+Do not share this document. Sharing this document may result in a misconduct penalty.
+Introduction
+1
+The goal of this assignment is to give you practice in C programming. You will build on this ability in the
+2
+remainder of the course (and subsequent programming assignments will be more difficult than this one). You
+3
+are to create a program called uqexpr (shorthand for “UQ Expression”) that will evaluate expressions and
+4
+assignment operations entered on stdin or from a file. The assignment will also test your ability to code to a
+5
+particular programming style guide and to use a revision control system appropriately.
+6
+2585
+Student Conduct
+7
+This is an individual assignment. You should feel free to discuss general aspects of C programming and
+8
+the assignment specification with fellow students, including on the discussion forum. In general, questions like
+9
+“How should the program behave if hthis happensi?” would be safe, if they are seeking clarification on the
+10
+specification.
+11
+Youmustnotactivelyhelp(orseekhelpfrom)otherstudentsorotherpeoplewiththeactualdesign,structure
+12
+and/or coding of your assignment solution. It is cheating to look at another person’s assignment code
+13
+and it is cheating to allow your code to be seen or shared in printed or electronic form by others.
+14
+All submitted code will be subject to automated checks for plagiarism and collusion. If we detect plagiarism or
+15
+collusion, formal misconduct actions will be initiated against you, and those you cheated with. That’s right, if
+16
+you share your code with a friend, even inadvertently, then both of you are in trouble. Do not post your
+17
+code to a public place such as the course discussion forum or a public code repository. (Code in private posts
+18
+to the discussion forum is permitted.) You must assume that some students in the course may have very long
+19
+extensions so do not post your code to any public repository until at least three months after the result release
+20
+date for the course (or check with the course coordinator if you wish to post it sooner). Do not allow others to
+21
+access your computer – you must keep your code secure. Never leave your work unattended.
+22
+You must follow the following code usage and referencing rules for all code committed to your SVN
+23
+repository (not just the version that you submit):
+24
+Code Origin Usage/Referencing
+Code provided by teaching staff this semester Permitted
+Code provided to you in writing this semester by Maybeusedfreelywithoutreference. (Youmustbeable
+CSSE2310teachingstaff(e.g.,codehostedonBlackboard, to point to the source if queried about it – so you may
+found in /local/courses/csse2310/resources on moss, find it easier to reference the code.)
+postedonthediscussionforumbyteachingstaff,provided
+in Ed Lessons, or shown in class).
+Code you wrote this semester for this course Permitted
+Code you have personally written this semester for Maybeusedfreelywithoutreference. (Thisassumesthat
+CSSE2310 (e.g. code written for A1 reused in A3) – pro- no reference was required for the original use.)
+vided you have not shared or published it.
+© 2025 The University of Queensland 1 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+Code Origin Usage/Referencing
+Unpublished code you wrote earlier Conditions apply, references required
+Codeyouhavepersonally writteninapreviousenrolment May be used provided you understand the code AND
+inthiscourseorinanotherUQcourseorforotherreasons the source of the code is referenced in a comment
+and where that code has not been shared with any other adjacent to that code (in the required format – see the
+person or published in any way. style guide). If such code is used without appropriate
+Code from man pages on moss referencing then this will be considered misconduct.
+Code examples found in man pages on moss. (This does
+notapplytocodefrommanpagesfoundonothersystems
+orwebsitesunlessthatcodeisalsointhemossmanpage.)
+Code and learning from AI tools Conditions apply, references & documentation req’d
+Codewrittenby,modifiedby,debuggedby,explainedby, MaybeusedprovidedyouunderstandthecodeANDthe
+obtained from, or based on the output of, an artificial source of the code or learning is referenced in a com-
+intelligence tool or other code generation tool that you ment adjacent to that code (in the required format –
+alone personally have interacted with, without the assis- see the style guide) AND an ASCII text file (named
+tance of another person. This includes code you wrote toolHistory.txt)isincludedinyourrepositoryandwith
+yourself but then modified or debugged because of your yoursubmissionthatdescribesindetailhowthetoolwas
+interaction with such a tool. It also includes code you used. (All of your interactions with the tool must be
+wrote where you learned about the concepts or library captured.) The file must be committed to the reposi-
+functions etc. because of your interaction with such a tory at the same time as any code derived from such a
+tool. Italsoincludeswherecommentsarewrittenbysuch tool. Ifsuchcodeisusedwithoutappropriatereferencing
+a tool – comments are part of your code. and without inclusion of the toolHistory.txt file then
+this will be considered misconduct. See the detailed AI
+toolusedocumentationrequirementsonBlackboard–this
+tells you what must be in the toolHistory.txt file.
+Code copied from sources not mentioned above Prohibited
+Code, in any programming language: May not be used. If the source of the code is referenced
+• copiedfromanywebsiteorforum(includingStack- adjacent to the code then this will be considered code
+Overflow and CSDN); without academic merit (not misconduct) and will be re-
+• copied from any public or private repositories; movedfromyourassignmentpriortomarking(whichmay
+• copied from textbooks, publications, videos, apps; cause compilation to fail and zero marks to be awarded).
+• copied from code provided by teaching staff only Copied code without adjacent referencing will be consid-
+in a previous offering of this course (e.g. previous ered misconduct and action will be taken.
+assignment one solution);
+• written by or partially written by someone else or
+This prohibition includes code written in other program-
+written with the assistance of someone else (other
+ming languages that has been converted to C.
+than a teaching staff member);
+• written by an AI tool that you did not personally
+and solely interact with;
+• written by you and available to other students; or
+• from any other source besides those mentioned in
+earlier table rows above.
+Code that you have learned from Conditions apply, references required
+Examples,websites,discussions,videos,code(inanypro- MaybeusedprovidedyoudonotdirectlycopycodeAND
+gramming language), etc. that you have learned from or you understand the code AND the source of the code or
+thatyouhavetakeninspirationfromorbasedanypartof inspirationorlearningisreferencedinacommentadjacent
+your code on but have not copied or just converted from tothatcode(intherequiredformat–seethestyleguide).
+another programming language. This includes learning Ifsuchcodeisusedwithoutappropriatereferencingthen
+about the existence of and behaviour of library functions this will be considered misconduct.
+and system calls that are not covered in class.
+You must not share this assignment specification with any person (other than course staff), organ-
+25
+isation, website, etc. Uploading or otherwise providing the assignment specification or part of it to a third
+26
+partyincludingonlinetutorialandcontractcheatingwebsitesisconsideredmisconduct. Theuniversityisaware
+27
+of many of these sites and many cooperate with us in misconduct investigations. You are permitted to post
+28
+small extracts of this document to the course Ed Discussion forum for the purposes of seeking or providing
+29
+clarification on this specification.
+30
+In short – Don’t risk it! If you’re having trouble, seek help early from a member of the teaching staff.
+31
+Don’t be tempted to copy another student’s code or to use an online cheating service. Don’t help another
+32
+CSSE2310/7231 student with their code no matter how desperate they may be and no matter how close your
+33
+© 2025 The University of Queensland 2 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+relationship. You should read and understand the statements on student misconduct in the course profile and
+34
+ontheschoolwebsite: https://eecs.uq.edu.au/current-students/guidelines-and-policies-students/
+35
+student-conduct.
+36
+Specification
+37
+The uqexpr program evaluates expressions and assignment operations entered on stdin or from a file.
+38
+Expressions
+39
+An expression is a combination of variables, numbers and operators that are evaluated to a single number.
+40
+For example, sin(3.14/variable) is an expression that equals approximately 0 if variable = 1, and 1 if
+41
+variable = 2.
+42
+Assignment Operations
+43
+Assignment operations have a single equals sign (=) and a single variable on the left-hand side (LHS) of the
+44
+equals sign and an expression on the right-hand side (RHS) of the equals sign. The expression is evaluated
+45
+and the variable is assigned the result. For example, E = m*c∧2 is an assignment operation. If m = 2 and c =
+46
+3*10∧8, then E is assigned the value 18*10∧16.
+47
+Command Line Arguments
+48
+Your uqexpr program is to accept command line arguments as follows:
+49
+./uqexpr [--sigfigs num] [--loopable string] [--def string] [inputfilename]
+50
+The square brackets ([]) indicate optional arguments. The italics indicate placeholders for user-supplied
+51
+value arguments. uqexpr expects zero or more option arguments beginning with “--” to follow the command
+52
+name (with an associated value argument after --def, --loopable and --sigfigs). Option arguments can
+53
+be in any order. A single optional filename for the input file to be read will follow this – if it is absent then
+54
+expressionsandassignmentoperationswillbereadfromstdin. Itisacceptabletorunuqexprwithnocommand
+55
+line arguments. It is also possible to provide inputfilename as an argument without any option arguments.
+56
+Some examples of how the program might be run include the following1:
+57
+./uqexpr
+58
+./uqexpr ./input_file.txt
+59
+./uqexpr --sigfigs 5 toEvaluate.txt
+60
+./uqexpr --def ThisIsAVariable=3.14 --loopable ThisIsALoopVariable,5,-1,-5
+61
+./uqexpr --sigfigs 7 --loopable x,0,1,5 --def a=-1 --loopable \
+62
+loop,10,-1,-1 --def b=3.14 expr.txt
+63
+The meaning of the arguments is as follows. More details on the expected behaviour of the program are
+64
+provided later in this document.
+65
+2585
+• --def – this argument specifies the initial value for a given variable. If this argument is present then it
+66
+must be followed by a string containing a variable name and value pair. A variable name should have an
+67
+equals sign (=) after it, followed by a number to initially set the variable to. For example, to initialise the
+68
+variablehellotothevalue1,thenthestringthatfollows--defshouldbehello=1. The--defargument
+69
+can be specified multiple times on the command line to define multiple variables.
+70
+• --loopable – this argument specifies that the following variable can be looped through in expressions
+71
+and assignment operations. Loop variables should have a name and range (i.e. start, increment and end
+72
+values) separated by commas (,). For example, to set the variable x to loop from 10 to 5 in increments
+73
+of -0.25, then the string that follows --loopable should be x,10,-0.25,5. The @loop command can
+74
+be used to execute loops. The initial value of a newly defined loop variable should be its start value.
+75
+The --loopable argument can be specified multiple times on the command line to define multiple loop
+76
+variables. Refer to the Range Command and Advanced Functionality sections for more details about the
+77
+use of loop variables.
+78
+1This is not an exhaustive list and does not show all possible combinations of arguments. The examples assume the existence
+ofthefilenames.
+© 2025 The University of Queensland 3 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+• --sigfigs – this single digit argument specifies the maximum number of significant figures of numerical
+79
+values printed to stdout. For example, if --sigfigs 5 is specified, then printed numbers will have at
+80
+mostfivesignificantfigures. If --sigfigsisnotspecified,thenthedefaultmaximumnumberofsignificant
+81
+figures (3) will be used. --sigfigs can only be specified once on the command line. You can print out
+82
+a floating point number to a specified maximum number of significant figures using the printf() or
+83
+fprintf() format specifier %.*g. The first argument is the maximum number of significant figures and
+84
+the second argument is the value to print.
+85
+• inputfilename –afilenamespecifiedattheendofthecommandlineisthenameofaninputfilecontaining
+86
+expressionsandassignmentoperationstobeevaluated. Ifpresent, itisalwaysspecifiedlast. Ifafilename
+87
+isnotspecified,thenexpressionsandassignmentoperationswillbereadfromstdin. Theinputfilename
+88
+string cannot begin with “--”. If the user wants to specify a file whose name does start with “--” then
+89
+they should prefix the name with “./”.
+90
+Before doing anything else, your program must check the command line arguments for validity. If the
+91
+program receives an invalid command line then it must print the following message:
+92
+Usage: ./uqexpr [--sigfigs 2..8] [--loopable string] [--def string] [inputfilename]
+93
+to standard error (with a following newline), and exit with an exit status of 4.
+94
+Refer to the Command Line and Variable Checking section for information on how to determine the other
+95
+rules of command line checking.
+96
+Checkingwhetheraninputfileexistsorcanbeopenedisnotpartoftheusagechecking(otherthanchecking
+97
+thatinputfilename isnotanemptystring). Checkingthecontents/formatofthestringsfollowing--loopable
+98
+and/or --def is not part of the usage checking (other than checking that the strings are not empty). These are
+99
+checked after command line validity as described below.
+100
+File Checking
+101
+If an input filename is provided on the command line, your program must check that it can be opened for
+102
+reading. If it cannot be opened for reading, then your program must print the message:
+103
+uqexpr: unable to open file "filename" for reading
+104
+to standard error (with a following newline) where filename is replaced by the name of the file from the
+105
+command line. The double quotes must be present. Your program must then exit with an exit status of 8.
+106
+Variable Checking
+107
+If the usage check and input file check (if required) described above are successful, then your program must
+108
+check the value of arguments that follow --def and/or --loopable. The requirements for valid variables are:
+109
+• A string after --def must be in the form name=value, i.e. variable names and values should be separated
+110
+by an equals sign (=). The value is treated as a double precision floating point number.
+111
+• Astringafter--loopablemustbeintheformname,start,increment,end,i.e. thestartvalue,increment
+112
+valueandendvaluearespecifiedaftertheloopvariablenameandarecomma(,)separated. Thesevalues
+113
+should be treated as numbers of type double. Refer to the Hints section for a function that can be used
+114
+to convert a string to double. The increment value is used in each loop iteration to update the loop
+115
+variable and therefore cannot be 0. The increment value should be positive if the start value is less than
+116
+the end value. The increment value should be negative if the start value is greater than the end value.
+117
+It is permissible for the start value to equal the end value, in which case the increment value can be any
+118
+number other than 0.
+119
+• Variablenamesmustcontainonlyletters(atoz,AtoZ)andmusthavealengthbetween1and22letters
+120
+inclusive.
+121
+• See the Command Line and Variable Checking section below for more information.
+122
+Ifanyoftheaboverequirementsarefoundtobeviolatedwhilstcheckingvariables, thenyourprogrammust
+123
+print the message:
+124
+uqexpr: one or more variables are invalid
+125
+to standard error (with a following newline). Your program must then exit with an exit status of 3.
+126
+After confirming the validity of all variables, if it is discovered that any variables have the same name, then
+127
+your program must print the message:
+128
+© 2025 The University of Queensland 4 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+uqexpr: one or more variables are duplicated
+129
+to standard error (with a following newline). Your program must then exit with an exit status of 14.
+130
+Command Line and Variable Checking
+131
+We have deliberately omitted some requirements for checking the arguments and variables specified on the
+132
+command line. Please run the demo program (demo-uqexpr) and observe the behaviour of the program to
+133
+answer the following questions.
+134
+• Are variable names case sensitive?
+135
+• What range of values is permitted to follow the --sigfigs option on the command line? (Hint: see the
+136
+usage error message above.)
+137
+• What happens if the inputfilename string begins with “--”?
+138
+• What happens if an empty string is given as a command line argument (in any position)?
+139
+• What happens if the --sigfigs argument is given more than once on the command line?
+140
+• What happens if an argument is given after any inputfilename?
+141
+• What happens if an option argument (--def, --loopable or --sigfigs) is not followed by an option
+142
+value argument?
+143
+• What happens if an unexpected argument appears on the command line?
+144
+2585
+Program Behaviour
+145
+Program Startup
+146
+Iftheabovechecksaresuccessful,yourprogrammustprintthefollowingmessagetostandardoutput(stdout),
+147
+with a newline at the end of each line:
+148
+Welcome to uqexpr.
+149
+This program was written by s4910970.
+150
+Your program must then print the initialised variables that were identified and their value, each separated
+151
+by a newline. The value should be formatted using the maximum number of significant figures specified by the
+152
+--sigfigs option argument. If --sigfigs was not specified on the command line, then the default value (3)
+153
+shouldbeused. Forexample,if --def hello=1 --def world=2isspecifiedonthecommandline,thismessage
+154
+must be printed:
+155
+Variables:
+156
+hello = 1
+157
+world = 2
+158
+If no initialised variables were specified, then this message must be printed instead:
+159
+No variables were found.
+160
+Yourprogrammustthenprinttheloopvariablesthatwereidentified,eachseparatedbyanewline. Thecur-
+161
+rentvalue,start,incrementandendvaluesshouldbeformattedusingthemaximumnumberofsignificantfigures
+162
+specified by the --sigfigs option argument. If --sigfigs was not specified on the command line, then the
+163
+default value (3) should be used. For example, if --loopable x,0,1,10 --loopable y,10,-0.123456789,5
+164
+--sigfigs 5 is specified on the command line, this message must be printed:
+165
+Loop variables:
+166
+x = 0 (0, 1, 10)
+167
+y = 10 (10, -0.12346, 5)
+168
+If no loop variables were specified, then this message must be printed instead:
+169
+No loop variables were identified.
+170
+After variables are reported, the following message must be printed if no input file was specified on the
+171
+command line, i.e. lines are to be read from stdin:
+172
+Submit your expressions and assignment operations to be evaluated.
+173
+© 2025 The University of Queensland 5 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+Expression and Assignment Operation Validation and Evaluation
+174
+Your program must then repeatedly read lines from the input file (or stdin if no input file was specified).
+175
+Each line is terminated by a newline character or pending EOF. Lines beginning with a hash symbol (#) are
+176
+considered comments and ignored. The line (excluding any terminating newline) will then be evaluated for its
+177
+validity. If the line entered is not a valid expression or assignment operation, your program must print the
+178
+following message (terminated by a newline) to stderr and attempt to read another line from the input file or
+179
+stdin:
+180
+Error in command, expression or assignment operation
+181
+The rules for valid expressions are:
+182
+• No equals sign (=) present in the line read.
+183
+• Able to be compiled by the tinyexpr library without error. See the Provided Libraries section below for
+184
+more details about the tinyexpr library. The expression should be compiled using all validated loop and
+185
+non-loop variables.
+186
+The rules for valid assignment operations are:
+187
+• One equals sign (=) present in the line read.
+188
+• The RHS of the assignment operation (i.e. the part after the equals sign) must be able to be compiled by
+189
+the tinyexpr library without error.
+190
+• The LHS of the assignment operation should contain a single variable name and no other variable names,
+191
+numbers or operators. Whitespace characters are permissible before and after the variable name. If a
+192
+variable name is valid and is not an existing variable, then it is to be defined as a new non-loop variable
+193
+and its value is to be set to the result after the RHS is evaluated by the tinyexpr library. Refer to the
+194
+Hints section for more details.
+195
+If an expression or assignment operation is found to be valid, it should then be evaluated by the tinyexpr
+196
+library. For expressions, your program must print the following message:
+197
+Result = value
+198
+to standard output (stdout) with a following newline, where value is replaced by the result after evaluating
+199
+the expression and is formatted according to the --sigfigs option argument.
+200
+For assignment operations, your program must evaluate the expression on the RHS of the assignment oper-
+201
+ation and then store the result in the memory location of the variable on the LHS. Your program must print
+202
+the following message:
+203
+var = value
+204
+to standard output (stdout) with a following newline, where var is replaced by the variable name and value
+205
+is replaced by the result after evaluating the expression and is formatted according to the --sigfigs option
+206
+argument. Assignment operations entered by the user can assign values to variables that are dependent on the
+207
+values of other variables, e.g. y = 2 + x and x = 2 * x are valid assignment operations.
+208
+Yourprogram must thenattempt to read another expressionor assignment operationfrom the fileor stdin
+209
+and repeat the above process.
+210
+Exiting the Program
+211
+If end-of-file (EOF2) is detected on stdin when your program goes to read a line, your program must print the
+212
+following message to stdout (with a terminating newline):
+213
+Thank you for using uqexpr.
+214
+and exit with exit status 0.
+215
+2EOFis“endoffile”–thestreambeingread(standardinputinthiscase)isdetectedasbeingclosed. Wherestandardinputis
+connectedtoaterminal(i.e. auserinteractingwithaprogram)thentheusercanclosetheprogram’sstandardinputbypressing
+Ctrl-D(i.e. holdtheControlkeyandpressD).Thiscausestheterminaldriverwhichreceivesthatkeystroketoclosethestreamto
+theprogram’sstandardinput. NotethatanexpressionorassignmentoperationmightbeterminatedbyEOFratherthannewline.
+Suchanentrymustbetreatedasifthelinewasfollowedbyanewline. EOFwillbedetectedonthesubsequentattempttoreada
+line.
+© 2025 The University of Queensland 6 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+Print Command
+216
+The @print command can be used to print the name of all non-loop variables and their current values and
+217
+then all loop variables with their current values and range to stdout. There should be no leading or trailing
+218
+characters (including whitespace) before or after the command, respectively. For example, suppose the user
+219
+enters the following command:
+220
+./uqexpr --sigfigs 2 --loopable y,0,1,10 --loopable x,10,-0.25,5 \
+221
+--def hello=5 --def HeLLo=3.14
+222
+Ifthe@printcommandisspecifiedbytheuservia stdinortheinputfile, thefollowinglinesshouldbeprinted
+223
+to stdout:
+224
+Variables:
+225
+hello = 5
+226
+HeLLo = 3.1
+227
+Loop variables:
+228
+y = 0 (0, 1, 10)
+229
+x = 10 (10, -0.25, 5)
+230
+Note that “No variables were found.” and “No loop variables were identified.” lines should be
+231
+printed instead of “Variables:” and “Loop variables:” if no non-loop or loop variables have been defined,
+232
+respectively.
+233
+Range Command
+234
+The @range var command allows the user to define additional loop variables or redefine the range of existing
+235
+loop variables. There should be no leading or trailing characters (including whitespace) before or after the
+236
+command, respectively. There should be a single space between @range and var. var is replaced by a string
+237
+that follows the same format as the string that follows --loopable on the command line and should be subject
+238
+to the same checks, e.g. variable names must be letters only. For example, to set the variable y to loop from 10
+239
+to 5 in increments of -0.25, then the command entered via stdin or within the input file should be:
+240
+@range y,10,-0.25,5
+241
+Assumingthat--sigfigs 2wasspecifiedonthecommandline,thefollowinglineshouldbeprintedtostdout,
+242
+containing the name and range of y:
+243
+y = 10 (10, -0.25, 5)
+244
+Note that since the range of existing loop variables can be redefined, it is permissible for existing loop variable
+245
+names to be specified in a @range var command. It is also valid to convert an existing non-loop variable to a
+246
+loop variable3. No loop variables are (re)defined if any errors are found in the vars argument. If the command
+247
+isvalid,thevalueofthevariableissettobethestartvalueoftherange. Ifthecommandenteredisinvalid,your
+248
+program must print the following message (terminated by a newline) to stderr and attempt to read another
+249
+line from the input file or stdin:
+250
+Error in command, expression or assignment operation
+251
+Advanced Functionality
+252
+This section describes more advanced functionality which involves implementing loop variable looping. It
+253
+is recommended that you not implement this until other functionality is working. Loop variables can be
+254
+looped through using the command @loop var expression, where var is replaced by the name of a loop
+255
+variable and expression is replaced by an expression or assignment operation. There should be no leading
+256
+characters (including whitespace) before the command. There should be a single space between @loop, var
+257
+and expression. The specified loop variable must be looped through based on its start, increment and end
+258
+values and the specified expression or assignment operation must be evaluated for each loop iteration. At the
+259
+start of a loop, the loop variable is initialised to the start value. expression is evaluated and the loop value
+260
+is incremented. This process repeats until the loop variable reaches its final value, which should be ≤ the end
+261
+valueiftheincrementispositiveor ≥theendvalueiftheincrementisnegative. Forexample, ifthestringthat
+262
+follows --loopable on the command line is y,10,-2.2,5, then all expressions/assignment operations specified
+263
+in the expression section of the @loop y expression command must be evaluated when y = 10.0, y = 7.8
+264
+and y =5.6. It is recommended that you run the demo program (demo-uqexpr) to see how looping through a
+265
+loop variable should work.
+266
+3Itisnotpossibletoconvertaloopvariablebacktoanon-loopvariable.
+© 2025 The University of Queensland 7 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+For assignment operations specified in the @loop command, your program must evaluate the expression on
+267
+the RHS of the assignment operation and then store the result in the memory location of the variable on the
+268
+LHS. For both expressions and assignment operations specified in the @loop command, your program must
+269
+print their respective evaluation messages described previously with the following string appended to the end
+270
+of each message before the newline:
+271
+when var = value
+272
+wherevar isreplacedbytheloopvariablenameandvalue isreplacedbyitsrespectivevalueforthatiteration
+273
+and is formatted according to the --sigfigs option argument.
+274
+If any errors are detected while evaluating the @loop command (e.g. non-existent loop variable or invalid
+275
+expression), your program must print the following message (terminated by a newline) to stderr and attempt
+276
+to read another line from the input file or stdin:
+277
+Error in command, expression or assignment operation
+278
+Other Requirements
+279
+Your program must free all allocated memory before exiting, including if it exits due to a usage, file or variable
+280
+error. (Yourprogramdoesnothavetofreememoryifitexitsduetoasignal,e.g. theinterruptsignalgenerated
+281
+by pre2585 ssing Ctrl-C.)
+282
+For any aspects of behaviour not described in this specification, your program must behave in the same
+283
+manner as demo-uqexpr. If you’re unsure about some aspect, then you can run the demo program to check the
+284
+expected behaviour.
+285
+Wewillnottestforunexpectedsystemcallorlibraryfailuresinanotherwisecorrectlyimplementedprogram
+286
+(e.g. if malloc()failsduetoinsufficientavailableresources). Wewillnottestyourprogrambydefiningvariables
+287
+thathavethesamenameastinyexprfunctionsorconstants,e.g. sin,cos,tan,sqrt,eandpi. Yourprogram
+288
+can behave however it likes in these cases, including crashing.
+289
+Example Sessions
+290
+Some example interactions with uqexpr are shown below. Lines typed by the user (i.e. the command and text
+291
+entered on standard input) are shown in bold green for clarity. Lines printed to standard error are shown in
+292
+bold red. Other lines are printed to standard output. Note that the $ character is the shell prompt – it is not
+293
+entered by the user nor output by uqexpr.
+294
+Example 1: Example uqexpr session with only --sigfigs specified on the command line and demonstrating
+the use of the @print command. Note that the user presses Ctrl-D (to terminate input – detected by the
+program as EOF) just before the line “Thank you for using uqexpr.” is printed.
+$ ./uqexpr --sigfigs 3
+1
+Welcome to uqexpr.
+2
+This program was written by s4910970.
+3
+No variables were found.
+4
+No loop variables were identified.
+5
+Submit your expressions and assignment operations to be evaluated.
+6
+hello
+7
+Error in command, expression or assignment operation
+8
+z = 1
+9
+z = 1
+10
+# comments like this are ignored and whitespace is ignored in the expression below
+11
+23 + 10
+12
+Result = 33
+13
+e
+14
+Result = 2.72
+15
+# Euler’s Number approximation
+16
+eApprox = 1 + 1/1 + 1/(1*2) + 1/(1*2*3) + 1/(1*2*3*4) + 1/(1*2*3*4*5) + 1/(1*2*3*4*5*6)
+17
+Result = 2.72
+18
+pi
+19
+Result = 3.14
+20
+VarOne = sin(pi)
+21
+© 2025 The University of Queensland 8 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+VarOne = 1.22e-16
+22
+VarTwo = sin(pi/2)
+23
+VarTwo = 1
+24
+@print
+25
+Variables:
+26
+z = 1
+27
+eApprox = 2.72
+28
+VarOne = 1.22e-16
+29
+VarTwo = 1
+30
+No loop variables were identified.
+31
+Thank you for using uqexpr.
+32
+$ echo $?
+33
+0
+34
+$
+35
+Example 2: Example uqexpr session with --sigfigs, initialised variables and an input file. Notice that
+the variables a, b, c, V and apparentTemperature are set dynamically within the input file. The variables
+ambientTemperature,humidityandwindSpeedaresetonthecommandline,soadifferentapparentTemperature
+is calculated when their specified values change.
+$ cat inputFile
+1
+# comment to be ignored
+2
+this is an invalid expression
+3
+# set these variables
+4
+a = 1
+5
+b = 2
+6
+c = 3
+7
+# volume of an ellipsoid
+8
+V = (4/3) * pi * a * b * c
+9
+# calculate apparent temperature
+10
+apparentTemperature = ambientTemperature + 0.0201465 * humidity * exp(17.27 *
+11
+ambientTemperature / (237.7 + ambientTemperature)) - (0.7 * windSpeed) - 4
+$ ./uqexpr --sigfigs 5 --def ambientTemperature=29.0 \
+12
+--def humidity=49.5 --def windSpeed=0.1 inputFile
+13
+Welcome to uqexpr.
+14
+This program was written by s4910970.
+15
+Variables:
+16
+ambientTemperature = 29
+17
+humidity = 49.5
+18
+windSpeed = 0.1
+19
+No loop variables were identified.
+20
+Error in command, expression or assignment operation
+21
+a = 1
+22
+b = 2
+23
+c = 3
+24
+V = 25.133
+25
+apparentTemperature = 31.452
+26
+Thank you for using uqexpr.
+27
+$ ./uqexpr --sigfigs 5 --def ambientTemperature=-1.6 \
+28
+--def humidity=66 --def windSpeed=5 inputFile
+29
+Welcome to uqexpr.
+30
+This program was written by s4910970.
+31
+Variables:
+32
+ambientTemperature = -1.6
+33
+humidity = 66
+34
+windSpeed = 5
+35
+No loop variables were identified.
+36
+Error in command, expression or assignment operation
+37
+a = 1
+38
+© 2025 The University of Queensland 9 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+b = 2
+39
+c = 3
+40
+V = 25.133
+41
+apparentTemperature = -7.9172
+42
+Thank you for using uqexpr.
+43
+Example 3: Example uqexpr session with --loopable, --def and --sigfigs arguments specified on the
+command line and the use of @range, @print and @loop commands. A loop variable is used to perform
+integration. The factorial of n can be calculated using R1(−ln x)ndx. This integral will be evaluated to find
+0
+the factorial of 5, which we expect to be 120. Note that x is set to 1 initially and the @range command changes
+its value to 0.000001 (1e-06). After the loop, the value of x is 0.999999 instead of 1 due to a floating point
+rounding issue. During the loop, each iteration uses and updates the current value of sum.
+$ ./uqexpr --loopable x,1,1,3 --def sum=0 --def n=5 --sigfigs 7
+1
+Welcome to uqexpr.
+2
+This program was written by s4910970.
+3
+Variables:
+4
+sum = 0
+5
+n = 5
+6
+Loop variables:
+7
+x = 1 (1, 1, 3)
+8
+Submit your expressions and assignment operations to be evaluated.
+9
+@range y,0.25,0.25,1
+10
+y = 0.25 (0.25, 0.25, 1)
+11
+@range x,0.000001,0.000001,1
+12
+x = 1e-06 (1e-06, 1e-06, 1)
+13
+@loop x sum = sum + ((-ln(x))∧n) * 0.000001
+14
+sum = 0.503309 when x = 1e-06
+15
+sum = 0.8924082 when x = 2e-06
+16
+sum = 1.224996 when x = 3e-06
+17
+sum = 1.521628 when x = 4e-06
+18
+sum = 1.792572 when x = 5e-06
+19
+sum = 2.043877 when x = 6e-06
+20
+sum = 2.279479 when x = 7e-06
+21
+sum = 2.502125 when x = 8e-06
+22
+sum = 2.713819 when x = 9e-06
+23
+sum = 2.916088 when x = 1e-05
+24
+[Output is hidden for brevity]
+25
+sum = 119.5148 when x = 0.99999
+26
+sum = 119.5148 when x = 0.999991
+27
+sum = 119.5148 when x = 0.999992
+28
+sum = 119.5148 when x = 0.999993
+29
+sum = 119.5148 when x = 0.999994
+30
+sum = 119.5148 when x = 0.999995
+31
+sum = 119.5148 when x = 0.999996
+32
+sum = 119.5148 when x = 0.999997
+33
+sum = 119.5148 when x = 0.999998
+34
+sum = 119.5148 when x = 0.999999
+35
+@print
+36
+Variables:
+37
+sum = 119.5148
+38
+n = 5
+39
+Loop variables:
+40
+x = 0.999999 (1e-06, 1e-06, 1)
+41
+y = 0.25 (0.25, 0.25, 1)
+42
+© 2025 The University of Queensland 10 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+Provided Libraries
+295
+libtinyexpr
+296
+The tinyexpr library has been pre-compiled into a shared library for you, providing all of the functions and
+297
+data types required.
+298
+These functions are declared in /local/courses/csse2310/include/tinyexpr.h on moss. To use them,
+299
+you will need to add #include <tinyexpr.h> to your code and use the compiler flag
+300
+-I/local/courses/csse2310/includewhencompilingyourcodesothatthecompilercanfindtheincludefile.
+301
+You will also need to link with the library containing these functions. To do this, use the compiler arguments
+302
+-L/local/courses/csse2310/lib -ltinyexpr
+303
+Note that the tinyexpr library uses the C math library, so you will also need to link your programs with
+304
+the -lm option.
+305
+Importantnote: Youmustusetheversionof tinyexpr.handthepre-compiledlibraryprovided
+306
+for you on moss – do not download and use the tinyexpr.c and tinyexpr.h from GitHub. The original
+307
+version will generate style warnings that will cost you marks, and we will instrument libtinyexpr to support
+308
+the marking process. Failure to use the provided version will cause your marking tests to fail.
+309
+Using the tinyexpr library
+310
+tinyexpr is a small C library for parsing and evaluating mathematical expressions. For example, you can use
+tinyexpr to evaluate the function “sqrt(sin(x+y+z)+1)” using C calls. This will give your programs the
+ability to work with arbitrary mathematical functions. There a few steps to using tinyexpr, as illustrated
+below.
+Example 4: tinyexpr usage example using argv to dynamically define arbitrary variables and evaluate an
+arbitrary expression.
+1 #include <tinyexpr.h>
+2 #include <stdio.h>
+3
+4 int main(int argc, char* argv[])
+5 {
+6 argc−−;
+7 argv++;
+8 if (argc < 1) {
+9 fprintf(stderr, "Usage: ./tinyexprtest expression [variables]\n");
+10 return 1;
+11 }
+12 // Create arrays of type te variable and double
+13 te variable teVars[argc − 1];
+14 double values[argc − 1];
+15 // Loop through each variable and initialise it
+16 for (int i = 1; i < argc; i++) {
+17 values[i − 1] = i;
+18 te variable var = {.name = argv[i], .address = &(values[i − 1]), .type = TE VARIABLE,
+19 .context = NULL};
+20 teVars[i − 1] = var;
+21 printf("Created new var \"%s\" with value %.3g\n", argv[i], values[i − 1]);
+22 }
+23 int errPos;
+24 // Parse and compile the expression, passing the vars, var count and ptr to an error return
+25 te expr* expr = te compile(argv[0], teVars, argc − 1, &errPos);
+26 // expr is not NULL if compilation succeeded
+27 if (expr) {
+28 // Evaluate the expression
+29 printf("%s = %.3g\n", argv[0], te eval(expr));
+30 // Free the memory associated with the expression
+31 te free(expr);
+32 } else {
+33 printf("Error parsing expression \"%s\" at character %d\n", argv[0], errPos);
+34 return 2;
+35 }
+36 return 0;
+37 }
+Let’s compile the program and then run:
+311
+./tinyexprtest "sqrt(sin(x+y+z)+1)" x y z
+312
+© 2025 The University of Queensland 11 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+This will produce the following output:
+313
+Created new var "x" with value 1
+314
+Created new var "y" with value 2
+315
+Created new var "z" with value 3
+316
+sqrt(sin(x+y+z)+1) = 0.849
+317
+A few things to note from the above example:
+318
+• te_variable variables must be bound to a memory location that can hold a double precision floating
+319
+point number.
+320
+• After variable binding, te_compile is used to compile the expression string for later evaluation.
+321
+• Ifcompilationfails,te_compilewillreturnNULLandtheerrPosvariablewillbeupdatedtothecharacter
+322
+number in the string where the parse error occurred.
+323
+• After parsing and compilation, updates to the original variables (x, y and z in this example) will be
+324
+reflected on each call to te_eval().
+325
+• After you are finished with an expression, release the memory by calling te_free().
+326
+This little introduction should be enough for the use of tinyexpr required in this assignment, however, you
+327
+may also refer to the source code and more complex examples at the project GitHub repository if you wish:
+328
+https://github.com/codeplea/tinyexpr
+329
+Style
+330
+Your program must follow version 3 of the CSSE2310/CSSE7231 C programming style guide available on the
+331
+course Blackboard site. Your submission must also comply with the Documentation required for the use of AI
+332
+tools (if applicable).
+333
+2585
+Hints
+334
+1. Runthedemoprogramtoseehowyourprogramshouldbehave. Ifyourprogramexactlymimicsthedemo
+335
+program then you should receive full marks for functionality.
+336
+2. Code from the Ed Lessons C exercises may be useful to you.
+337
+3. The string representation of a single digit positive integer has a string length of 1.
+338
+4. You may wish to consider the use of the standard library functions isspace() and/or isdigit(). Note
+339
+that these functions operate on individual characters, represented as integers (ASCII values).
+340
+5. Someotherfunctionswhichmaybeusefulinclude: strtod(),strcmp(),strncmp(),strlen(),strdup(),
+341
+strstr(), strtok(), exit(), fopen(), fprintf(), and fgetc(). You should consult the man pages of
+342
+these functions.
+343
+6. To assist with satisfying the requirement of freeing all allocated memory before exiting, you can use the
+344
+programvalgrindwith--leak-check=fulland--show-leak-kinds=allarguments,i.e. runvalgrind
+345
+--leak-check=full --show-leak-kinds=all ./uqexpr. Ensure that you compile your program with
+346
+the gcc -g flag to allow valgrind to tell you which specific lines of your program are leading to mem-
+347
+ory issues. You can be confident that your program is freeing all memory for a particular execution
+348
+scenario when you see the following message in valgrind: All heap blocks were freed -- no leaks
+349
+are possible. Use of valgrind will be covered in more detail in the week 4 contact.
+350
+7. You may wish to consider using a function from the getopt() family to parse command line arguments.
+351
+This is not a requirement and if you do so your code is unlikely to be any simpler or shorter than if
+352
+you don’t use such a function. You may wish to consider it because it gives you an introduction to how
+353
+programs can process more complicated combinations of command line arguments. See the getopt(3)
+354
+man page for details. To allow for the use of a getopt() family function, we will not test your program’s
+355
+behaviourwiththeargument“--”(whichisinterpretedbygetopt()asaspecialargumentthatindicates
+356
+the end of option arguments). We also won’t test abbreviated arguments.
+357
+2585
+© 2025 The University of Queensland 12 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+Possible Approach
+358
+It is suggested that you write your program using the following steps. Test your program at each stage and
+359
+commit to your SVN repository frequently. Note that the specification text above and the behaviour of the
+360
+demo program are the definitive descriptions of the expected program behaviour. The list below does not cover
+361
+all required functionality.
+362
+1. Write code to iterate over the command line arguments and check for --def, --loopable and --sigfigs
+363
+and save their associated strings. Check that the --sigfigs argument (if specified) is valid. Detect
+364
+whether an input filename was provided. Print a usage error message and exit with status 4 if there are
+365
+any errors in the command line.
+366
+2. Check that the input file can be opened for reading. Exit appropriately if not.
+367
+3. Check that all variables (if specified) are valid. Exit appropriately if not.
+368
+4. Write code that prints the startup messages and repeatedly reads a line from stdin or the input file (if
+369
+provided) until EOF is received. Make sure that you ignore or strip off the newline of each line read.
+370
+5. Add checks for the expression or assignment operation that is read as described in the Expression and
+371
+Assignment Operation Validation and Evaluation section on page 5. Print the appropriate message if an
+372
+invalid expression or assignment operation is detected.
+373
+6. Add code that evaluates expressions and assignment operations and prints appropriate messages.
+374
+7. Add code to handle the @print command.
+375
+8. Add code to handle the @range command.
+376
+9. Add code to handle looping through loop variables.
+377
+10. Implement remaining functionality as required ...
+378
+Forbidden Functions
+379
+You must not use any of the following C statements/directives/etc. If you do so, you will get zero (0) marks
+380
+for the assignment.
+381
+• goto
+382
+• #pragma
+383
+2585
+• gcc attributes (other than the possible use of __attribute__((unused)) as described in the style guide)
+384
+You must not use any of the following C functions. If you do so, you will get zero (0) marks for any test case
+385
+that calls the function.
+386
+• longjmp() and equivalent functions
+387
+• system()
+388
+• popen()
+389
+2585
+• mkfifo() or mkfifoat()
+390
+• fork()
+391
+• pipe()
+392
+• rewind()
+393
+• fseek()
+394
+• execl(), execvp() or any other members of the exec family of functions
+395
+• Functionsdescribedinthemanpageasnon-standard,e.g. strcasestr(). Standardfunctionswillconform
+396
+to a POSIX standard – often listed in the “CONFORMING TO” section of a man page.
+397
+The use of comments to control the behaviour of clang-format and/or clang-tidy (e.g., to disable style
+398
+checking) will result in zero marks for automatically marked style.
+399
+© 2025 The University of Queensland 13 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+Testing
+400
+Youareresponsibleforensuringthatyourprogramoperatesaccordingtothespecification. Youareencouraged
+401
+to test your program on a variety of scenarios. You should create your own input file and test your uqexpr
+402
+programwithavarietyofcommandlinesandinputfrom stdin. Avarietyofprogramswillbeprovidedtohelp
+403
+you in testing:
+404
+• A demonstration program (called demo-uqexpr) that implements the correct behaviour is available on
+405
+moss. You can test your program with a set of command line arguments and input values and also run
+406
+the same test with demo-uqexpr to check that you get the same output. You can also use demo-uqexpr
+407
+to check the expected behaviour of the program if some part of this specification is unclear.
+408
+• A test script will be provided on moss that will test your program against a subset of the functionality
+409
+requirements – approximately 50% of the available functionality marks. The script will be made available
+410
+about7to10daysbeforetheassignmentdeadlineandcanbeusedtogiveyousomeconfidencethatyou’re
+411
+on the right track. The “public tests” in this test script will not test all functionality and you should be
+412
+sure to conduct your own tests based on this specification. The “public tests” will be used in marking,
+413
+along with a set of “private tests” that you will not see.
+414
+• The Gradescope submission site will also be made available about 7 to 10 days before the assignment
+415
+deadline. Gradescope will run the test suite immediately after you submit. When this is complete4 you
+416
+will be able to see the results of the “public tests”. You should check these test results to make sure
+417
+yourprogramisworkingasexpected. Behaviourdifferencesbetween mossandGradescopemaybedueto
+418
+memory initialisation assumptions in your code, so you should allow enough time to check (and possibly
+419
+fix) any issues after submission.
+420
+Submission
+421
+Yoursubmissionmustincludeallsourceandanyotherrequiredfiles(inparticularyoumustsubmitaMakefile).
+422
+Do not submit compiled files (e.g. .o, compiled programs) or test input files.
+423
+2585
+Your program (named uqexpr) must build on moss.labs.eait.uq.edu.au and in the Gradescope environ-
+424
+ment with:
+425
+make
+426
+Your program must be compiled with gcc with at least the following options:
+427
+-Wall -Wextra -pedantic -std=gnu99
+428
+You are not permitted to disable warnings or use pragmas to hide them. You may not use source files other
+429
+than .c and .h files as part of the build process – such files will be removed before building your program.
+430
+2585
+If any errors result from the make command (i.e. the uqexpr executable can not be created) then you will
+431
+receive 0 marks for functionality (see below). Any code without academic merit will be removed from your
+432
+program before compilation is attempted (and if compilation fails, you will receive 0 marks for functionality).
+433
+2585
+Your program must not invoke other programs or use non-standard headers/libraries.
+434
+Your assignment submission must be committed to your Subversion repository under
+435
+svn+ssh://source.eait.uq.edu.au/csse2310-2025-sem1/csse2310-sXXXXXXX/trunk/a1
+436
+where sXXXXXXX is your moss/UQ login ID. Only files at this top level will be marked so do not put source
+437
+files in subdirectories. You may create subdirectories for other purposes (e.g. your own test files) but these
+438
+will not be considered in marking – they will not be checked out of your repository.
+439
+Youmustensurethatallfilesneededtocompileanduseyourassignment(includingaMakefile)arecommit-
+440
+ted and within the trunk/a1 directory in your repository (and not within a subdirectory) and not just sitting
+441
+in your working directory. Do not commit compiled files or binaries. You are strongly encouraged to check out
+442
+a clean copy for testing purposes.
+443
+To submit your assignment, you must run the command
+444
+2585
+2310createzip a1
+445
+4Gradescope marking may take only a few minutes or more than 30 minutes depending on the functionality and efficiency of
+yourcode.
+© 2025 The University of Queensland 14 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+on moss and then submit the resulting zip file on Blackboard (a GradeScope submission link will be made
+446
+available in the Assessment area on the CSSE2310/7231 Blackboard site)5. The zip file will be named
+447
+sXXXXXXX_csse2310_a1_timestamp.zip
+448
+where sXXXXXXX is replaced by your moss/UQ login ID and timestamp is replaced by a timestamp indicating
+449
+the time that the zip file was created.
+450
+The2310createziptoolwillcheckoutthelatestversionofyourassignmentfromtheSubversionrepository,
+451
+ensure it builds with the command ‘make’, and if so, will create a zip file that contains those files and your
+452
+Subversion commit history and a checksum of the zip file contents. You may be asked for your password as
+453
+part of this process to check out your submission from your repository. You will be asked to confirm references
+454
+in your code and also to confirm your use (or not) of AI tools to help you.
+455
+You must not create the zip file using some other mechanism and you2585 must not modify the zip file before
+456
+submission. If you do so, you will receive zero marks. Your submission time will be the time that the file is
+457
+submitted via GradeScope on Blackboard, and not the time of your last repository commit nor the time of the
+458
+creation of your submission zip file.
+459
+MultiplesubmissionstoGradescopearepermitted. Wewillmarkwhicheversubmissionyouchooseto“acti-
+460
+vate”–whichbydefaultwillbeyourlastsubmission,evenifthatisafterthedeadlineandyoumadesubmissions
+461
+before the deadline. Any submissions after the deadline6 will incur a late penalty – see the CSSE2310/7231
+462
+course profile for details.
+463
+2585
+Marks
+464
+Marks will be awarded for functionality and style and documentation. Marks may be reduced if you attend an
+465
+interviewaboutyourassignmentandyouareunabletoadequatelyrespondtoquestions–seetheCSSE2310Stu-
+466
+dent Interviews section below.
+467
+Functionality (60 marks)
+468
+Provided your code compiles (see above) and does not use any prohibited statements/functions (see above),
+469
+and your zip file has been generated correctly and has not been modified before submission, then you will earn
+470
+functionality marks based on the number of features your program correctly implements, as outlined below.
+471
+Not all features are of equal difficulty.
+472
+Partial marks will be awarded for 258p5 artially meeting the functionality requirements. Several tests will be
+473
+run for each marking category listed below, testing a variety of scenarios. Your mark in each category will be
+474
+proportional (or approximately proportional) to the number of tests passed in that category.
+475
+If your program does not allow a feature to be tested then you will receive 0 marks for that
+476
+feature, even if you claim to have implemented it. For example, if your program can never validate and store
+477
+loop variables then we can not determine if your program can correctly loop through loop variables. Your tests
+478
+must run in a reasonable time frame, which could be as short as a few seconds for usage checking to many tens
+479
+of seconds when valgrind is used to test for memory leaks. If your program takes too long to respond, then it
+480
+will be terminated and you will earn no marks for the functionality associated with that test.
+481
+2585
+Exact text matching of output messages is used for functionality marking. Strict adherence to
+482
+this specification and matching behaviour of the demo program are critical to earn functionality
+483
+marks.
+484
+The markers will make no alterations to your code (other than to remove code without academic merit).
+485
+Marks will be assigned in the following categories.
+486
+1. Program correctly handles invalid command lines (usage errors) (8 marks)
+487
+2. Program correctly handles file errors: inability to read from a file (2 marks)
+488
+3. Program correctly detects invalid loop and/or non-loop variables provided on the command
+489
+line, including in amongst valid loop and non-loop variable definitions (8 marks)
+490
+4. Program correctly prints all messages upon startup, which includes correctly reporting all
+491
+variables defined on the command line (4 marks)
+492
+5You may need to use scp or a graphical equivalent such as WinSCP, Filezilla or Cyberduck to download the zip file to your
+localcomputerandthenuploadittothesubmissionsite.
+6oryourextendeddeadlineifyouaregrantedanextension.
+© 2025 The University of Queensland 15 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+5. Program operates correctly with no command line arguments, dynamically assigned
+493
+variables or loops (i.e. expression operations but no assignment operations) (3 marks)
+494
+6. Program operates correctly with an input file specified on the command line (and no other
+495
+command line arguments, dynamically assigned variables or loops) (2 marks)
+496
+7. Program operates correctly when non-loop variables are dynamically defined and when
+497
+given the --def argument and no others, and none or one input file (6 marks)
+498
+8. Program operates correctly when given the --sigfigs argument and none or
+499
+one input file (and no other command line arguments, dynamically assigned variables or loops) (4 marks)
+500
+9. Program operates correctly when given the @print command (3 marks)
+501
+10. Program operates correctly when given multiple command line arguments and commands,
+502
+dynamically assigned variables and none or one input file (and no loops) (6 marks)
+503
+11. Program operates correctly when loop variables are dynamically defined (or redefined)
+504
+using the @range command, loops are run using the @loop command, and when given the
+505
+--loopable argument and no others, and none or one input file (8 marks)
+506
+12. Program operates correctly and frees all memory upon exit (for a variety of scenarios tested
+507
+above) (6 marks)
+508
+Some functionality may be assessed in multiple categories. For example, if your program can’t correctly
+509
+print the startup messages then it will fail most tests.
+510
+2585
+Style Marking
+511
+Style marking is based on the number of style guide violations, i.e. the number of violations of version 3 of the
+512
+CSSE2310/CSSE7231CProgrammingStyleGuide(foundonBlackboard). Stylemarkswillbemadeupoftwo
+513
+components – automated style marks and human style marks. These are detailed below. Your style marks can
+514
+never be more than your functionality mark – this prevents the submission of well styled programs which don’t
+515
+meet at least a minimum level of required functionality.
+516
+You should pay particular attention to commenting so that others can understand your code. The marker’s
+517
+decision with respect to commenting violations is final – it is the marker who has to understand your code.
+518
+You are encouraged to use the 2310reformat.sh and 2310stylecheck.sh tools installed on moss to cor-
+519
+rect and/or check your code style before submission. The 2310stylecheck.sh tool does not check all style
+520
+requirements, but it will determine your automated style mark (see below). Other elements of the style guide
+521
+are checked by humans.
+522
+All .c and .h files in your submission will be subject to style marking. This applies whether they are
+523
+compiled/linked into your executable or not7.
+524
+Automated Style Marking (5 marks)
+525
+Automated style marks will be calculated over all of your .c and .h files as follows. If any of your submitted
+526
+.c and/or .h files are unable to be compiled by themselves then your automated style mark will be zero (0). If
+527
+your code uses comments to control the behaviour of clang-format and/or clang-tidy then your automated
+528
+style mark will be zero. If any of your source files contain C functions longer than 100 lines of code8 then your
+529
+automated and human style marks will both be zero. If you use any global variables then your automated and
+530
+human style marks will both be zero.
+531
+If your code does compile and does not contain any C functions longer than 100 lines and does not use any
+532
+global variables and does not interfere with the expected behaviour of clang-format and/or clang-tidy then
+533
+your automated style mark will be determined as follows: Let
+534
+• W bethetotalnumberofdistinctcompilationwarningsrecordedwhenyour.cfilesareindividuallybuilt
+535
+(using the correct compiler arguments)
+536
+7Makesureyouremoveanyunneededfilesfromyourrepository,ortheywillbesubjecttostylemarking.
+8Notethatthestyleguiderequiresfunctionstobe50linesofcodeorfewer. Codethatcontainsfunctionswhoselengthis51to
+100lineswillbepenalisedsomewhat–onestyleviolation(i.e. onemark)perfunction. Codethatcontainsfunctionslongerthan
+100lineswillbepenalisedveryheavily–nomarkswillbeawardedforhumanstyleorautomaticallymarkedstyle.
+© 2025 The University of Queensland 16 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+• Abethetotalnumberofstyleviolationsdetectedby2310stylecheck.shwhenitisrunovereachofyour
+537
+.c and .h files individually9.
+538
+Your automated style mark S will be
+539
+S =5−(W +A)
+540
+If W +A≥ 5 then S will be zero (0) – no negative marks will be awarded. If you believe that
+541
+2310stylecheck.sh is behaving incorrectly or inconsistently then please bring this to the attention of the
+542
+course coordinator prior to submission, e.g., it is possible the style checker may report different issues on moss
+543
+than it does in the Gradescope environment. Your automated style mark can be updated if this is deemed to
+544
+be appropriate. You can check the result of Gradescope style marking soon after your Gradescope submission
+545
+– when the test suite completes running.
+546
+Human Style Marking (5 marks)
+547
+Thehumanstylemark(outof5marks)willbebasedonthecriteria/standardsbelowfor“comments”,“naming”
+548
+and “modularity”. Note that if your code contains any functions longer than 100 lines or uses a global variable
+549
+then your human style mark is zero and the criteria/standards below are not relevant.
+550
+The meanings of words like appropriate and required are determined by the requirements in the style guide.
+551
+Comments (3 marks)
+552
+Mark Description
+25% or more of the comments that are present are inappropriate AND/OR at least 50% of the
+0
+required comments are missing
+At least 50% of the required comments are present AND the vast majority (75%+) of comments
+1
+present are appropriate AND the requirements for a higher mark are not met 553
+AlloralmostallrequiredcommentsarepresentANDalloralmostallcommentspresentareappro-
+2
+priate AND the requirements for a mark of 3 are not met
+All required comments are present AND all comments present are appropriate AND additional
+3
+comments are present as appropriate to ensure clarity
+Naming (1 mark)
+554
+Mark Description
+0 At least a few names used are inappropriate
+555
+0.5 Almost all names used are appropriate
+1 All names used are appropriate
+Modularity (1 mark)
+556
+Mark Description
+0 There are two or more instances of poor modularity (e.g. repeated code blocks)
+557
+0.5 There is one instance of poor modularity (e.g. a block of code repeated once)
+1 There are no instances of poor modularity
+SVN Commit History Marking (5 marks)
+558
+Markers will review your SVN commit history for your assignment up to your zip file creation time. This
+559
+element will be graded according to the following principles:
+560
+• Appropriateuseandfrequencyofcommits(e.g. asinglemonolithiccommitofyourentireassignmentwill
+561
+yield a score of zero for this section). Progressive development is expected, i.e., no large commits with
+562
+multiple features in them.
+563
+9Every.hfileinyoursubmissionmustmakesensewithoutreferencetoanyotherfiles,e.g.,itmust#includeany.hfilesthat
+contain declarations or definitions used in that .h file. You can check that a header file compiles by itself by running gcc -c
+filename.h –withanyothergccargumentsasrequired.
+© 2025 The University of Queensland 17 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+• Appropriateuseoflogmessagestocapturethechangesrepresentedbyeachcommit. (Meaningfulmessages
+564
+explain briefly what has changed in the commit (e.g. in terms of functionality, not in terms of specific
+565
+numbered test cases in the test suite) and/or why the change has been made and will be usually be more
+566
+detailed for significant changes.).
+567
+Thestandardsexpectedareoutlinedinthefollowingrubric. Themarkawardedwillbethehighestforwhich
+568
+the relevant standard is met.
+569
+Mark
+Description
+(out of 5)
+Minimal commit history – only one or two commits OR
+0
+all commit messages are meaningless.
+Some progressive development evident (three or more commits) AND
+1
+at least one commit message is meaningful.
+Progressive development is evident (multiple commits) AND
+2
+at least half the commit messages are meaningful 570
+Multiple commits that show progressive development of almost all or all functionality AND
+3
+at least two-thirds of the commit messages are meaningful.
+Multiple commits that show progressive development of ALL functionality AND
+4
+meaningful messages for all but one or two of the commits.
+Multiple commits that show progressive development of ALL functionality AND
+5
+meaningful messages for ALL commits.
+We understand that you are just getting to know Subversion, and you won’t be penalised for a few “test
+571
+commit” type messages. However, the markers must get a sense from your commit logs that you are practising
+572
+and developing sound software engineering practices by documenting your changes as you go. In general, tiny
+573
+changes deserve small comments – larger changes deserve more detailed commentary.
+574
+Total Mark
+575
+Let
+576
+• F be the functionality mark for your assignment (out of 60).
+577
+• S be the automated style mark for your assignment (out of 5).
+578
+• A = F + min{F,S} (the automatically determined mark for your assignment).
+579
+• H be the human style mark for your assignment (out of 5).
+580
+• C be the SVN commit history mark (out of 5).
+581
+• V be the scaling factor (0 to 1) determined after interview (if applicable – see the CSSE2310 Student
+582
+Interviews section below) – or 0 if you fail to attend a scheduled interview without having evidence of
+583
+exceptional circumstances impacting your ability to attend.
+584
+Your total mark for the assignment will be:
+585
+M =(A + min{A,H} + min{A,C})×V
+586
+out of 75.
+587
+In other words, you can’t get more marks for automated style than you do for functionality. Similarly, you
+588
+can’t get more marks for human style or SVN commit history than you do for functionality and automated
+589
+style combined. Pretty code that doesn’t work will not be rewarded!
+590
+Late Penalties
+591
+Late penalties will apply as outlined in the course profile.
+592
+© 2025 The University of Queensland 18 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
+CSSE2310 Student Interviews
+593
+The teaching staff will conduct interviews with a subset of CSSE2310 students about their sub-
+594
+missions, for the purposes of establishing genuine authorship. If you write your own code, you have nothing
+595
+to fear from this process. If you legitimately use code from other sources (following the usage/referencing
+596
+requirements outlined in this assignment, the style guide, and the AI tool use documentation requirements)
+597
+then you are expected to understand that code. If you are not able to adequately explain the design of your
+598
+solution and/or adequately explain your submitted code (and/or earlier versions in your repository) and/or be
+599
+able to make simple modifications to it as requested at the interview, then your assignment mark will be scaled
+600
+down based on the level of understanding you are able to demonstrate and/or your submission may be subject
+601
+to a misconduct investigation where your interview responses form part of the evidence. Failure to attend
+602
+a scheduled interview will result in zero marks for the assignment unless there are documented exceptional
+603
+circumstances that prevent you from attending.
+604
+Students will be selected for interview based on a number of factors that may include (but are not limited
+605
+to):
+606
+• Feedback from course staff based on observations in class, on the discussion forum, and during marking;
+607
+• An unusual commit history (versions and/or messages), e.g. limited evidence of progressive development;
+608
+• Variation of student performance, code style, etc. over time;
+609
+• Use of unusual or uncommon code structure/functions etc.;
+610
+• Referencing, or lack of referencing, present in code;
+611
+• Use of, or suspicion of undocumented use of, artificial intelligence or other code generation tools; and
+612
+• Reports from students or others about student work.
+613
+Specification Updates
+614
+Any errors discovered in the assignment specification will be corrected and new versions will be released with
+615
+adequate time for students to respond before the due date. Potential specification errors or inconsistencies can
+616
+bediscussedonthediscussionforum. Ifyourprogram’sexp2585ectedbehaviourisnotdescribedinthisspecification
+617
+then you can use the demo program (demo-uqexpr) to determine the expected behaviour. We will not update
+618
+this specification when the expected behaviour is missing from this specification, only when this specification
+619
+is inconsistent with itself or with the behaviour of the demo program or where it is not reasonably possible to
+620
+determine the expected behaviour from the demo program.
+621
+© 2025 The University of Queensland 19 Version 1.0
+DocumentcreatedforZephyrJIANG(s4910970)only. Documentgenerated2025-03-0509:08
