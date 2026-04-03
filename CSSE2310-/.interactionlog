@@ -1,0 +1,127 @@
+Checking out a3 for s4910970
+* Dumped revision 1.
+* Dumped revision 2.
+* Dumped revision 3.
+* Dumped revision 4.
+* Dumped revision 5.
+* Dumped revision 6.
+* Dumped revision 7.
+* Dumped revision 8.
+* Dumped revision 9.
+* Dumped revision 10.
+* Dumped revision 11.
+* Dumped revision 12.
+* Dumped revision 13.
+* Dumped revision 14.
+* Dumped revision 15.
+* Dumped revision 16.
+* Dumped revision 17.
+* Dumped revision 18.
+* Dumped revision 19.
+* Dumped revision 20.
+* Dumped revision 21.
+* Dumped revision 22.
+* Dumped revision 23.
+* Dumped revision 24.
+* Dumped revision 25.
+* Dumped revision 26.
+* Dumped revision 27.
+* Dumped revision 28.
+* Dumped revision 29.
+* Dumped revision 30.
+* Dumped revision 31.
+* Dumped revision 32.
+* Dumped revision 33.
+* Dumped revision 34.
+* Dumped revision 35.
+* Dumped revision 36.
+* Dumped revision 37.
+* Dumped revision 38.
+* Dumped revision 39.
+* Dumped revision 40.
+* Dumped revision 41.
+* Dumped revision 42.
+* Dumped revision 43.
+* Dumped revision 44.
+* Dumped revision 45.
+* Dumped revision 46.
+* Dumped revision 47.
+* Dumped revision 48.
+* Dumped revision 49.
+* Dumped revision 50.
+* Dumped revision 51.
+* Dumped revision 52.
+* Dumped revision 53.
+* Dumped revision 54.
+* Dumped revision 55.
+* Dumped revision 56.
+* Dumped revision 57.
+* Dumped revision 58.
+* Dumped revision 59.
+* Dumped revision 60.
+* Dumped revision 61.
+* Dumped revision 62.
+* Dumped revision 63.
+* Dumped revision 64.
+* Dumped revision 65.
+* Dumped revision 66.
+* Dumped revision 67.
+* Dumped revision 68.
+* Dumped revision 69.
+* Dumped revision 70.
+* Dumped revision 71.
+* Dumped revision 72.
+* Dumped revision 73.
+* Dumped revision 74.
+* Dumped revision 75.
+* Dumped revision 76.
+* Dumped revision 77.
+* Dumped revision 78.
+* Dumped revision 79.
+* Dumped revision 80.
+* Dumped revision 81.
+* Dumped revision 82.
+* Dumped revision 83.
+A    workingcopy/Makefile
+A    workingcopy/toolHistory.txt
+A    workingcopy/uqparallel.c
+Checked out revision 83.
+Getting Subversion logs
+Creating manifest
+Calculating checksum
+Checking that code will build - running make
+gcc  -Wall -Wextra -pedantic -std=gnu99 -I/local/courses/csse2310/include -c uqparallel.c
+gcc  -Wall -Wextra -pedantic -std=gnu99 -I/local/courses/csse2310/include -o uqparallel uqparallel.o -L/local/courses/csse2310/lib -lcsse2310a3
+uqparallel : FOUND
+
+You have listed the following references in your code:
+-------------------------------------------------------------
+uqparallel.c:10://REF:chatGPT help me define the value name
+uqparallel.c:40://REF:chatGPT help me rename the function name to be more clear
+uqparallel.c:136:        //REF: chatGPT help me recode switch part
+uqparallel.c:340://REF:edSTEM week 7
+uqparallel.c:369:    //REF: chatGPT help me to add this
+uqparallel.c:488://REF:edSTEM week 7
+uqparallel.c:608:    //REF: chatGPT help me add this condition
+uqparallel.c:806://REF:edSTEM week 6
+uqparallel.c:842:        //REF:chatGPT help me to recode this part
+uqparallel.c:952:        //REF:charGPT help me recode the exit status part
+-------------------------------------------------------------
+You have listed references as above and included a
+toolHistory.txt file.Have you included all necessary references and
+followed the referencing requirements outlined
+in the assignment specification, the style guide
+and the AI tool documentation guide? (YES/NO)
+Yes
+Saving zip file
+  adding: @Function over 100 lines long found - 0 marks for style@ (deflated 70%)
+  adding: Makefile (deflated 44%)
+  adding: subversion_log.txt (deflated 86%)
+  adding: toolHistory.txt (deflated 60%)
+  adding: uqparallel.c (deflated 81%)
+  adding: .course (stored 0%)
+  adding: .manifest (deflated 16%)
+  adding: .checksum (stored 0%)
+  adding: .username (stored 0%)
+  adding: .revision (stored 0%)
+Adding .interactionlog file to zip file

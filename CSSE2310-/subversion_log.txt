@@ -1,0 +1,386 @@
+URL to view log online:
+https://source.eait.uq.edu.au/viewvc/csse2310-2025-sem1/csse2310-s4910970/trunk/a3/?view=log
+
+Retrieving logs at Fri May 9 14:46:04 AEST 2025
+------------------------------------------------------------------------
+r1 | uqpsutto@uq.edu.au | 2025-03-04 20:38:13 +1000 (Tue, 04 Mar 2025) | 1 line
+Changed paths:
+   A /trunk
+   A /trunk/a3
+
+Initial repository structure
+
+
+------------------------------------------------------------------------
+r50 | s4910970@uq.edu.au | 2025-05-02 11:30:14 +1000 (Fri, 02 May 2025) | 1 line
+Changed paths:
+   A /trunk/a3/Makefile
+
+start a commition, test the connection
+
+Index: Makefile
+ Makefile |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+------------------------------------------------------------------------
+r51 | s4910970@uq.edu.au | 2025-05-02 11:30:32 +1000 (Fri, 02 May 2025) | 1 line
+Changed paths:
+   A /trunk/a3/uqparallel.c
+
+start a commition, test the connection
+
+Index: uqparallel.c
+ uqparallel.c |   13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+------------------------------------------------------------------------
+r52 | s4910970@uq.edu.au | 2025-05-02 11:39:50 +1000 (Fri, 02 May 2025) | 1 line
+Changed paths:
+   A /trunk/a3/toolHistory.txt
+
+start to edit toolhistory file to maintain ai chat history
+
+Index: toolHistory.txt
+ toolHistory.txt |    1 +
+ 1 file changed, 1 insertion(+)
+
+------------------------------------------------------------------------
+r53 | s4910970@uq.edu.au | 2025-05-02 11:43:22 +1000 (Fri, 02 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/Makefile
+
+add basic CFLAG, all, debug, and clean, to be ready to start task work
+
+Index: Makefile
+ Makefile |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r54 | s4910970@uq.edu.au | 2025-05-09 07:58:42 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add globale structure to matain information
+
+Index: uqparallel.c
+ uqparallel.c |   41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+------------------------------------------------------------------------
+r55 | s4910970@uq.edu.au | 2025-05-09 08:03:44 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/Makefile
+
+add LDFLAGS and Debug line
+
+Index: Makefile
+ Makefile |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r56 | s4910970@uq.edu.au | 2025-05-09 08:12:58 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add function parse_arguments and print_usage
+
+Index: uqparallel.c
+ uqparallel.c |  139 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 133 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r57 | s4910970@uq.edu.au | 2025-05-09 08:18:21 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add signal handler function
+
+Index: uqparallel.c
+ uqparallel.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+------------------------------------------------------------------------
+r58 | s4910970@uq.edu.au | 2025-05-09 08:38:12 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+start function execute_tasks which Arguments from command line function
+
+Index: uqparallel.c
+ uqparallel.c |   41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+------------------------------------------------------------------------
+r59 | s4910970@uq.edu.au | 2025-05-09 08:41:55 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+start function execute_tasks which Read arguments from stdin function
+
+Index: uqparallel.c
+ uqparallel.c |   86 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+
+------------------------------------------------------------------------
+r60 | s4910970@uq.edu.au | 2025-05-09 08:49:21 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+start function execute_tasks which Read arguments from a file
+
+Index: uqparallel.c
+ uqparallel.c |   93 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 89 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r61 | s4910970@uq.edu.au | 2025-05-09 08:53:15 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add function which Print a single task
+
+Index: uqparallel.c
+ uqparallel.c |   76 ++++++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 60 insertions(+), 16 deletions(-)
+
+------------------------------------------------------------------------
+r62 | s4910970@uq.edu.au | 2025-05-09 08:54:42 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add free task and free tasks function
+
+Index: uqparallel.c
+ uqparallel.c |   19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+------------------------------------------------------------------------
+r63 | s4910970@uq.edu.au | 2025-05-09 09:02:08 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add read_args_from_stdin (option part)
+
+Index: uqparallel.c
+ uqparallel.c |   71 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+
+------------------------------------------------------------------------
+r64 | s4910970@uq.edu.au | 2025-05-09 09:06:48 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add execute_task function to Execute a single task
+
+Index: uqparallel.c
+ uqparallel.c |   62 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 61 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r65 | s4910970@uq.edu.au | 2025-05-09 09:12:11 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add edstem references in uqparallel
+
+Index: uqparallel.c
+ uqparallel.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r66 | s4910970@uq.edu.au | 2025-05-09 09:14:09 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add reap task function to Reaps completed tasks and returns true if any task failed
+
+Index: uqparallel.c
+ uqparallel.c |   36 ++++++++++++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r67 | s4910970@uq.edu.au | 2025-05-09 09:15:32 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add terminate_tasks, count_running_tasks, wait_for_one_second and execute_pipeline functions
+
+Index: uqparallel.c
+ uqparallel.c |   31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+------------------------------------------------------------------------
+r68 | s4910970@uq.edu.au | 2025-05-09 09:23:31 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add function title and execute_pipeline function
+
+Index: uqparallel.c
+ uqparallel.c |   63 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 61 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r69 | s4910970@uq.edu.au | 2025-05-09 09:29:46 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/Makefile
+
+add Lib in Makefile 
+
+Index: Makefile
+ Makefile |   13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+------------------------------------------------------------------------
+r70 | s4910970@uq.edu.au | 2025-05-09 09:50:06 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+check the make error
+
+Index: uqparallel.c
+ uqparallel.c |   64 +++++++++++++++++++++++++++++++++++------------------------
+ 1 file changed, 38 insertions(+), 26 deletions(-)
+
+------------------------------------------------------------------------
+r71 | s4910970@uq.edu.au | 2025-05-09 10:37:16 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+solve the problem about task 1
+
+Index: uqparallel.c
+ uqparallel.c |   23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+------------------------------------------------------------------------
+r72 | s4910970@uq.edu.au | 2025-05-09 10:40:49 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add condittion of no tasks case
+
+Index: uqparallel.c
+ uqparallel.c |   21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r73 | s4910970@uq.edu.au | 2025-05-09 10:43:51 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add condittion of If no tasks were read, handle appropriately in l
+
+Index: uqparallel.c
+ uqparallel.c |   19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r74 | s4910970@uq.edu.au | 2025-05-09 10:49:11 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+aadd free and exit condition
+
+Index: uqparallel.c
+ uqparallel.c |   73 +++++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 66 insertions(+), 7 deletions(-)
+
+------------------------------------------------------------------------
+r75 | s4910970@uq.edu.au | 2025-05-09 11:07:39 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add exit status part and add refer
+
+Index: uqparallel.c
+ uqparallel.c |   31 +++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
+
+------------------------------------------------------------------------
+r76 | s4910970@uq.edu.au | 2025-05-09 11:18:09 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+solve the error with the end exitStatus spelling error
+
+Index: uqparallel.c
+ uqparallel.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r77 | s4910970@uq.edu.au | 2025-05-09 11:23:48 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   D /trunk/a3/toolHistory.txt
+
+add chatGPT communicate history
+
+Index: toolHistory.txt (deleted)
+
+------------------------------------------------------------------------
+r78 | s4910970@uq.edu.au | 2025-05-09 11:27:04 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   A /trunk/a3/toolHistory.txt
+
+add chatGPT communicate history
+
+Index: toolHistory.txt
+ toolHistory.txt |  379 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 379 insertions(+)
+
+------------------------------------------------------------------------
+r79 | s4910970@uq.edu.au | 2025-05-09 12:13:16 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add Detect the flag of duplicate options
+
+Index: uqparallel.c
+ uqparallel.c |   34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+------------------------------------------------------------------------
+r80 | s4910970@uq.edu.au | 2025-05-09 12:16:05 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add memory allocation failed part
+
+Index: uqparallel.c
+ uqparallel.c |   18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r81 | s4910970@uq.edu.au | 2025-05-09 12:39:40 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+solve the problem about the mallocation memory type error 
+
+Index: uqparallel.c
+ uqparallel.c |  112 +++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 106 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r82 | s4910970@uq.edu.au | 2025-05-09 12:42:17 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/toolHistory.txt
+
+add gpt answer about the mmory error
+
+Index: toolHistory.txt
+ toolHistory.txt |  365 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 365 insertions(+)
+
+------------------------------------------------------------------------
+r83 | s4910970@uq.edu.au | 2025-05-09 12:49:38 +1000 (Fri, 09 May 2025) | 1 line
+Changed paths:
+   M /trunk/a3/uqparallel.c
+
+add gpt commit in code
+
+Index: uqparallel.c
+ uqparallel.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+------------------------------------------------------------------------
