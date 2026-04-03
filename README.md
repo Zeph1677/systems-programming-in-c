@@ -1,6 +1,5 @@
-<<<<<<< HEAD
 # systems-programming-in-c
-=======
+
 # uqexpr
 
 uqexpr is a C program developed for CSSE2310 Assignment 1 at The University of Queensland. It evaluates mathematical expressions and assignment operations from standard input or a file, supporting variable definitions and loopable variables.
@@ -53,8 +52,3 @@ This will build the `uqexpr` executable.
 
 - [tinyexpr library](https://github.com/codeplea/tinyexpr) (UQ provided version)
 - CSSE2310 Assignment 1 Specification
-
-## Author
-
-Zephyr JIANG (s4910970)
->>>>>>> a1/main
