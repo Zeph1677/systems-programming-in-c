@@ -1,0 +1,94 @@
+Checking out a1 for s4910970
+* Dumped revision 1.
+* Dumped revision 2.
+* Dumped revision 3.
+* Dumped revision 4.
+* Dumped revision 5.
+* Dumped revision 6.
+* Dumped revision 7.
+* Dumped revision 8.
+* Dumped revision 9.
+* Dumped revision 10.
+* Dumped revision 11.
+* Dumped revision 12.
+* Dumped revision 13.
+* Dumped revision 14.
+* Dumped revision 15.
+* Dumped revision 16.
+* Dumped revision 17.
+* Dumped revision 18.
+* Dumped revision 19.
+* Dumped revision 20.
+* Dumped revision 21.
+* Dumped revision 22.
+* Dumped revision 23.
+* Dumped revision 24.
+* Dumped revision 25.
+* Dumped revision 26.
+* Dumped revision 27.
+* Dumped revision 28.
+* Dumped revision 29.
+* Dumped revision 30.
+* Dumped revision 31.
+* Dumped revision 32.
+* Dumped revision 33.
+* Dumped revision 34.
+* Dumped revision 35.
+* Dumped revision 36.
+* Dumped revision 37.
+* Dumped revision 38.
+* Dumped revision 39.
+* Dumped revision 40.
+* Dumped revision 41.
+* Dumped revision 42.
+* Dumped revision 43.
+* Dumped revision 44.
+* Dumped revision 45.
+* Dumped revision 46.
+* Dumped revision 47.
+* Dumped revision 48.
+A    workingcopy/Makefile
+A    workingcopy/toolHistory.txt
+A    workingcopy/uqexpr.c
+Checked out revision 48.
+Getting Subversion logs
+Creating manifest
+Calculating checksum
+Checking that code will build - running make
+gcc  -Wall -Wextra -O2 -I/local/courses/csse2310/include -L/local/courses/csse2310/lib -ltinyexpr -lm -o uqexpr uqexpr.c
+uqexpr.c: In function ‘main’:
+uqexpr.c:127:42: warning: suggest parentheses around ‘&&’ within ‘||’ [-Wparentheses]
+         else if (state.inptfileN == NULL &&
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^~
+                      (argv[i][0] != '-' || (argv[i][0] == '-' && argv[i][1] != '-')) ||
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+uqexpr : FOUND
+
+You have listed the following references in your code:
+-------------------------------------------------------------
+uqexpr.c:44:// REF: chatGPT provide the function name suggestion
+uqexpr.c:71://REF: chatGPT provides commite in main function
+uqexpr.c:86:        //REF:github copliot fix the '\0' problem 
+uqexpr.c:179://REF: chatGPT remark this function
+uqexpr.c:299://REF: chatGPT remark this function
+uqexpr.c:422://REF: chatGPT remark this function
+uqexpr.c:687://REF: chatGPT remark this function
+uqexpr.c:785:        //REF: Github copilot fix the task11.5
+-------------------------------------------------------------
+You have listed references as above and included a
+toolHistory.txt file.Have you included all necessary references and
+followed the referencing requirements outlined
+in the assignment specification, the style guide
+and the AI tool documentation guide? (YES/NO)
+yes
+Saving zip file
+  adding: Makefile (deflated 37%)
+  adding: subversion_log.txt (deflated 85%)
+  adding: toolHistory.txt (deflated 80%)
+  adding: uqexpr.c (deflated 81%)
+  adding: .course (stored 0%)
+  adding: .manifest (deflated 5%)
+  adding: .checksum (stored 0%)
+  adding: .username (stored 0%)
+  adding: .revision (stored 0%)
+Adding .interactionlog file to zip file
