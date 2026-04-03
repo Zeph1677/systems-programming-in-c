@@ -1,53 +1,88 @@
 # Systems Programming in C
 
-This repository collects several CSSE2310 C programming projects. Each subdirectory is self-contained and includes its own source files, assignment notes, and build instructions.
+This repository contains CSSE2310 assignment work organised by assignment number.  
+The recommended reading and exploration order is **A1 -> A2 -> A3 -> A4**.
 
-## Repository Layout
+## Assignment Roadmap (A1 to A4)
 
-- [CSSE2310-face-detection/](CSSE2310-face-detection/) - Assignment 4 client/server project for image face detection and replacement.
-- [CSSE2310-shell/](CSSE2310-shell/) - Assignment 1 expression evaluator (`uqexpr`).
-- [CSSE2310-network/](CSSE2310-network/) - Assignment 2 notes, specification material, and related source fragments.
+### A1 - Expression Evaluator
 
-## Projects
+Directory: [CSSE2310-shell/](CSSE2310-shell/)
 
-### CSSE2310-face-detection
+Main program:
+- `uqexpr` - command-line expression evaluator with variables and assignment-style commands.
 
-This project builds two programs:
+Start here for:
+- parsing and expression evaluation basics
+- command-line driven program structure
 
-- `uqfaceclient` - sends detection or replacement requests to the server
-- `uqfacedetect` - multi-threaded TCP server that processes image requests
+More details: [CSSE2310-shell/README.md](CSSE2310-shell/README.md)
 
-Shared protocol code lives in `protocol.c` and `protocol.h`. Project-specific details are in [CSSE2310-face-detection/README.md](CSSE2310-face-detection/README.md).
-
-Build it from that directory with:
-
-```sh
-make
-```
-
-### CSSE2310-shell
-
-This project contains `uqexpr`, a command-line expression evaluator that supports variables, loopable values, and assignment-style commands.
-
-Project details are documented in [CSSE2310-shell/README.md](CSSE2310-shell/README.md).
-
-Build it from that directory with:
+Build inside the folder:
 
 ```sh
 make
 ```
 
-### CSSE2310-network
+### A2 - Network/Bomb Analysis Materials
 
-This directory contains assignment 2 notes and supporting files used for debugging a supplied bomb-style program. The assignment overview is in [CSSE2310-network/README.md](CSSE2310-network/README.md), with the original specification material in [CSSE2310-network/A2 spec.txt](CSSE2310-network/A2%20spec.txt).
+Directory: [CSSE2310-network/](CSSE2310-network/)
 
-## Working With the Repository
+This folder contains assignment notes and supporting files for network/debugging style tasks, including:
+- assignment overview and notes
+- specification document and helper fragments
 
-Each subproject should be built and tested independently inside its own directory. If you are looking for implementation details, start with that subproject's README first.
+Start here for:
+- specification-driven analysis
+- low-level debugging and protocol reasoning
 
-## Notes
+More details:
+- [CSSE2310-network/README.md](CSSE2310-network/README.md)
+- [CSSE2310-network/A2 spec.txt](CSSE2310-network/A2%20spec.txt)
 
-- The repository does not currently have a single root-level build target.
-- Some folders include previous versions or sample solutions for reference only.
-- Keep new work within the existing per-project layout so each assignment stays easy to build and review.
-Read
+### A3 - Parallel Programming
+
+Directory: [CSSE2310-parallel/](CSSE2310-parallel/)
+
+Main program:
+- `uqparallel` - parallel processing assignment implementation.
+
+Start here for:
+- process/thread-oriented program design
+- coordination and task distribution
+
+Build inside the folder:
+
+```sh
+make
+```
+
+### A4 - Face Detection Client/Server
+
+Directory: [CSSE2310-face-detection/](CSSE2310-face-detection/)
+
+Main programs:
+- `uqfaceclient` - sends detect/replace requests
+- `uqfacedetect` - multi-threaded TCP server for image processing
+
+Shared protocol implementation:
+- `protocol.c`
+- `protocol.h`
+
+Start here for:
+- multi-threaded server implementation
+- client/server protocol integration
+
+More details: [CSSE2310-face-detection/README.md](CSSE2310-face-detection/README.md)
+
+Build inside the folder:
+
+```sh
+make
+```
+
+## Repository Notes
+
+- Each assignment is self-contained and should be built/tested in its own directory.
+- There is currently no single root-level build target.
+- Folders such as previous versions and sample solutions are kept for reference.
